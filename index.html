@@ -90,5 +90,11 @@ function passBall(){let a=document.getElementById("p1"),b=document.getElementByI
 function resetGame(){hs=as=0;document.getElementById("homeScore").textContent=0;document.getElementById("awayScore").textContent=0;document.getElementById("gameMsg").textContent="Game reset."}
 document.getElementById("homeTeam").onchange=e=>document.getElementById("homeLabel").textContent=e.target.value.toUpperCase();document.getElementById("awayTeam").onchange=e=>document.getElementById("awayLabel").textContent=e.target.value.toUpperCase();
 document.getElementById("homeLabel").textContent=document.getElementById("homeTeam").value.toUpperCase();document.getElementById("awayLabel").textContent=document.getElementById("awayTeam").value.toUpperCase();
+</script> <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 </script>
 </body></html>
