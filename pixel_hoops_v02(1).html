@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Pixel Hoops</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--ink:#f4f7fb;--muted:#aebbd0;--gold:#ffd166;--green:#65d69a;--line:#3b506d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+header{padding:18px 16px 12px;background:#0b1220;border-bottom:2px solid var(--line)}
+h1{margin:0;color:var(--gold);font-size:27px;letter-spacing:2px}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:6px;padding:10px;overflow:auto;background:#111d30;position:sticky;top:0;z-index:2}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 12px;border-radius:9px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}.tab.active{background:var(--gold);color:#172033;border-color:var(--gold)}
+main{padding:14px;max-width:900px;margin:auto}.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:0 0 13px}
+h2{font-size:20px;margin:0 0 12px;color:var(--gold)}h3{margin:0 0 8px;font-size:16px}
+small,.muted{color:var(--muted)}label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0e1929;color:var(--ink);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:#122137;border-radius:8px;padding:7px}.stat label{margin:0 0 4px}.stat input{padding:7px}
+.primary{background:var(--gold);color:#182235;border:0}.good{background:var(--green);color:#10241a;border:0}
+.roster-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.roster-row:last-child{border:0}.pill{font-size:12px;background:#344b69;padding:4px 7px;border-radius:20px;color:#dce8f7}
+#court{width:100%;height:280px;background:#d58a43;border:5px solid #f8d39a;border-radius:8px;position:relative;overflow:hidden;background-image:linear-gradient(90deg,transparent 49.5%,#f8d39a 49.5%,#f8d39a 50.5%,transparent 50.5%),radial-gradient(circle at 50% 50%,transparent 0 45px,#f8d39a 46px 48px,transparent 49px)}
+.player{position:absolute;width:25px;height:35px;border:3px solid #152238;border-radius:5px 5px 2px 2px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#101827}
+#p1{left:22%;bottom:35%;background:#59b7ff}#p2{right:22%;top:35%;background:#ff6b6b}
+#ball{position:absolute;width:15px;height:15px;border-radius:50%;background:#3b2115;border:2px solid #ffcf8a;left:48%;top:48%}
+.scoreline{display:flex;justify-content:space-around;text-align:center;font-size:24px;font-weight:900}.scoreline small{display:block;font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:90px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>🏀 PIXEL HOOPS</h1><p>Build your roster. Create legends. Play the game.</p></header>
+<nav>
+<button class="tab active" data-page="play">Play</button><button class="tab" data-page="creator">Player Creator</button><button class="tab" data-page="rosters">Roster Editor</button><button class="tab" data-page="teams">Teams & Eras</button>
+</nav>
+<main>
+<section id="play" class="page active">
+<div class="card"><h2>Exhibition Game</h2><div class="grid"><div><label>Home team</label><select id="homeTeam"></select></div><div><label>Away team</label><select id="awayTeam"></select></div></div>
+<div class="scoreline"><div><small id="homeLabel">HOME</small><span id="homeScore">0</span></div><div style="color:var(--gold)">—</div><div><small id="awayLabel">AWAY</small><span id="awayScore">0</span></div></div>
+<div id="court"><div id="p1" class="player">1</div><div id="p2" class="player">2</div><div id="ball"></div></div>
+<div class="actions"><button class="primary" onclick="score(2)">Shoot 2</button><button onclick="score(3)">Shoot 3</button><button onclick="passBall()">Pass</button><button onclick="resetGame()">Reset</button></div><p class="muted" id="gameMsg">Choose teams and start shooting. This is an early playable prototype.</p></div>
+<div class="card"><h3>What's included</h3><p class="muted">2D arcade-style court, basic scoring controls, player creator, editable sample rosters, and current/classic team workspaces. This is a starter prototype, not yet a full 5-on-5 basketball simulation.</p></div>
+</section>
+<section id="creator" class="page">
+<div class="card"><h2>Create a Player</h2><div class="grid">
+<div><label>Player name</label><input id="name" placeholder="Your player's name"></div><div><label>Position</label><select id="position"><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option></select></div>
+<div><label>Archetype</label><select id="arch"><option>Two-Way Star</option><option>Sharpshooter</option><option>Slasher</option><option>Playmaker</option><option>Rim Protector</option><option>Post Scorer</option><option>All-Around</option></select></div>
+<div><label>Jersey number</label><input id="number" type="number" value="7" min="0" max="99"></div>
+<div><label>Height (inches)</label><input id="height" type="number" value="78"></div><div><label>Weight (lbs)</label><input id="weight" type="number" value="205"></div>
+<div><label>Wingspan (inches)</label><input id="wingspan" type="number" value="82"></div><div><label>Body type</label><select id="body"><option>Lean</option><option>Average</option><option>Muscular</option><option>Heavy</option></select></div>
+</div><h3 style="margin-top:15px">Attributes (25–99)</h3><div class="stats" id="stats"></div><p><b>Overall: <span id="overall">70</span></b></p><button class="good" onclick="savePlayer()">Save player</button><p class="muted" id="saveMsg"></p></div>
+<div class="card"><h3>Your created players</h3><div id="createdList" class="muted">No custom players yet.</div></div>
+</section>
+<section id="rosters" class="page">
+<div class="card"><h2>Roster Editor</h2><div class="grid"><div><label>Team</label><select id="rosterTeam"></select></div><div><label>Roster era</label><select id="rosterEra"><option value="current">Current</option><option value="classic">Classic / Historic</option></select></div></div><div id="rosterList"></div><div class="actions"><button onclick="addBlank()">Add blank player</button><button onclick="addCustom()">Add created player</button></div><p class="muted">Tap a player's name or rating to edit it.</p></div>
+</section>
+<section id="teams" class="page">
+<div class="card"><h2>Teams & Eras</h2><p class="muted">All 30 NBA team slots are included. Sample rosters are starter examples, not a complete verified NBA database.</p><div id="teamList"></div></div>
+</section>
+</main><footer>PIXEL HOOPS • Personal game project • Prototype v0.2</footer>
+<script>
+const teams=["Atlanta Hawks","Boston Celtics","Brooklyn Nets","Charlotte Hornets","Chicago Bulls","Cleveland Cavaliers","Dallas Mavericks","Denver Nuggets","Detroit Pistons","Golden State Warriors","Houston Rockets","Indiana Pacers","LA Clippers","Los Angeles Lakers","Memphis Grizzlies","Miami Heat","Milwaukee Bucks","Minnesota Timberwolves","New Orleans Pelicans","New York Knicks","Oklahoma City Thunder","Orlando Magic","Philadelphia 76ers","Phoenix Suns","Portland Trail Blazers","Sacramento Kings","San Antonio Spurs","Toronto Raptors","Utah Jazz","Washington Wizards"];
+const sample={"Los Angeles Lakers":[["LeBron James","SF",96],["Anthony Davis","PF",94],["Austin Reaves","SG",84]],"Boston Celtics":[["Jayson Tatum","SF",96],["Jaylen Brown","SG",90],["Derrick White","PG",85]],"Golden State Warriors":[["Stephen Curry","PG",97],["Draymond Green","PF",82],["Jimmy Butler","SF",91]],"Chicago Bulls":[["Michael Jordan","SG",99],["Scottie Pippen","SF",95],["Dennis Rodman","PF",88]],"Miami Heat":[["Dwyane Wade","SG",96],["Shaquille O'Neal","C",94],["Alonzo Mourning","C",88]]};
+let rosters={current:{},classic:{}},custom=[];
+teams.forEach(t=>{rosters.current[t]=(sample[t]||[]).map(p=>({name:p[0],pos:p[1],ovr:p[2]}));rosters.classic[t]=[]});
+const attrs=["Inside scoring","Mid-range","Three-point","Free throw","Dunking","Layup","Ball handle","Passing","Speed","Strength","Vertical","Stamina","Perimeter defense","Interior defense","Steal","Block","Offensive rebound","Defensive rebound","Basketball IQ","Clutch","Durability"];
+const stats=document.getElementById("stats");
+attrs.forEach((a,i)=>{stats.innerHTML+=`<div class="stat"><label>${a}</label><input type="number" min="25" max="99" value="${i===2?78:70}" class="rating"></div>`});
+function fillSelect(id){let el=document.getElementById(id);teams.forEach(t=>el.add(new Option(t,t)))}
+["homeTeam","awayTeam","rosterTeam"].forEach(fillSelect);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.page").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.page).classList.add("active");if(b.dataset.page==="rosters")renderRoster();if(b.dataset.page==="teams")renderTeams()});
+function avg(){let vals=[...document.querySelectorAll(".rating")].map(x=>Math.max(25,Math.min(99,+x.value||25)));document.getElementById("overall").textContent=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)}
+document.querySelectorAll(".rating").forEach(x=>x.oninput=avg);
+function savePlayer(){let p={name:document.getElementById("name").value.trim()||"Custom Player",pos:document.getElementById("position").value,ovr:+document.getElementById("overall").textContent,number:document.getElementById("number").value,height:document.getElementById("height").value,weight:document.getElementById("weight").value,wingspan:document.getElementById("wingspan").value,body:document.getElementById("body").value,arch:document.getElementById("arch").value,ratings:[...document.querySelectorAll(".rating")].map(x=>+x.value)};custom.push(p);document.getElementById("saveMsg").textContent=p.name+" saved!";renderCreated()}
+function renderCreated(){document.getElementById("createdList").innerHTML=custom.length?custom.map((p,i)=>`<div class="roster-row"><span>${p.name} <span class="pill">${p.pos}</span></span><b>${p.ovr} OVR</b></div>`).join(""):"No custom players yet."}
+function renderRoster(){let t=document.getElementById("rosterTeam").value,e=document.getElementById("rosterEra").value,list=rosters[e][t];document.getElementById("rosterList").innerHTML=list.length?list.map((p,i)=>`<div class="roster-row"><div style="flex:1"><input aria-label="Player name" value="${p.name.replace(/"/g,"&quot;")}" onchange="editPlayer(${i},'name',this.value)"><small>${p.pos}</small></div><div style="width:75px"><input type="number" min="25" max="99" value="${p.ovr}" onchange="editPlayer(${i},'ovr',this.value)"></div><button onclick="removePlayer(${i})">×</button></div>`).join(""):"<p class='muted'>No players listed yet. Add players below.</p>"}
+function editPlayer(i,k,v){let e=document.getElementById("rosterEra").value,t=document.getElementById("rosterTeam").value;rosters[e][t][i][k]=k==="ovr"?+v:v}
+function removePlayer(i){let e=document.getElementById("rosterEra").value,t=document.getElementById("rosterTeam").value;rosters[e][t].splice(i,1);renderRoster()}
+function addBlank(){let e=document.getElementById("rosterEra").value,t=document.getElementById("rosterTeam").value;rosters[e][t].push({name:"New Player",pos:"PG",ovr:70});renderRoster()}
+function addCustom(){if(!custom.length){alert("Create a player first.");return}let e=document.getElementById("rosterEra").value,t=document.getElementById("rosterTeam").value;custom.forEach(p=>rosters[e][t].push({name:p.name,pos:p.pos,ovr:p.ovr}));renderRoster()}
+document.getElementById("rosterTeam").onchange=renderRoster;document.getElementById("rosterEra").onchange=renderRoster;
+function renderTeams(){document.getElementById("teamList").innerHTML=teams.map(t=>`<div class="roster-row"><span>${t}</span><span class="pill">${rosters.current[t].length} current • ${rosters.classic[t].length} classic</span></div>`).join("")}
+let hs=0,as=0;function score(n){if(Math.random()>.35){hs+=n;document.getElementById("gameMsg").textContent="Bucket! Nice shot."}else{document.getElementById("gameMsg").textContent="Missed shot. Try again."}document.getElementById("homeScore").textContent=hs;document.getElementById("awayScore").textContent=as}
+function passBall(){let a=document.getElementById("p1"),b=document.getElementById("p2");a.style.left=(15+Math.random()*55)+"%";document.getElementById("gameMsg").textContent="Pass completed!"}
+function resetGame(){hs=as=0;document.getElementById("homeScore").textContent=0;document.getElementById("awayScore").textContent=0;document.getElementById("gameMsg").textContent="Game reset."}
+document.getElementById("homeTeam").onchange=e=>document.getElementById("homeLabel").textContent=e.target.value.toUpperCase();document.getElementById("awayTeam").onchange=e=>document.getElementById("awayLabel").textContent=e.target.value.toUpperCase();
+document.getElementById("homeLabel").textContent=document.getElementById("homeTeam").value.toUpperCase();document.getElementById("awayLabel").textContent=document.getElementById("awayTeam").value.toUpperCase();
+</script>
+</body></html>
