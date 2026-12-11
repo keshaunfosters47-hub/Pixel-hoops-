@@ -9,6 +9,7 @@
 :root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--ink:#f4f7fb;--muted:#aebbd0;--gold:#ffd166;--green:#65d69a;--line:#3b506d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
 header{padding:18px 16px 12px;background:#0b1220;border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:72px;height:72px;object-fit:contain;border-radius:12px}
 h1{margin:0;color:var(--gold);font-size:27px;letter-spacing:2px}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
 nav{display:flex;gap:6px;padding:10px;overflow:auto;background:#111d30;position:sticky;top:0;z-index:2}
 button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:10px 12px;border-radius:9px;font-weight:700;cursor:pointer}
@@ -34,7 +35,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 </style>
 </head>
 <body>
-<header><h1>🏀 PIXEL HOOPS</h1><p>Build your roster. Create legends. Play the game.</p></header>
+<header><div class="brand"><img src="./icon-192.png" alt="Pixel Hoops logo"><div><h1>PIXEL HOOPS</h1><p>Build your roster. Create legends. Play the game.</p></div></div></header>
 <nav>
 <button class="tab active" data-page="play">Play</button><button class="tab" data-page="creator">Player Creator</button><button class="tab" data-page="rosters">Roster Editor</button><button class="tab" data-page="teams">Teams & Eras</button>
 </nav>
